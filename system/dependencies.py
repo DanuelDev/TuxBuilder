@@ -1,19 +1,37 @@
+"""
+Verifica se o sistema tem tudo que o TuxBuilder precisa para funcionar.
+"""
 import os
 
-# Verificação do sistema operacional
+from services.catalog_loader import CATEGORIES
+
+
 def check_system():
     """
-    Função para verificar se o sistema é baseado em Debian/Ubuntu
-    e se os arquivos necessários estão presentes.
+    Devolve uma mensagem de erro explicando o que está faltando,
+    ou None se estiver tudo certo.
     """
     if not os.path.exists("/etc/debian_version"):
-        erro = "Este programa é destinado a sistemas baseados em Debian/Ubuntu. Por favor, verifique seu sistema operacional e tente novamente."
-        return erro
+        return ("Este programa é destinado a sistemas baseados em Debian/Ubuntu.\n"
+                "Por favor, verifique seu sistema operacional e tente novamente.")
 
     if not os.path.exists("/usr/bin/pkexec"):
-        erro = "O 'pkexec' não foi encontrado no sistema.\n Por favor, instale o 'policykit-1' com o seguinte comando no terminal:\n sudo apt install -y policykit-1"
-        return erro
+        return ("O 'pkexec' não foi encontrado no sistema.\n"
+                "Instale-o com o seguinte comando no terminal:\n"
+                "sudo apt install -y policykit-1")
 
-    if not os.path.exists("apps.json"):
-        erro = "O arquivo 'apps.json' não foi encontrado.\n Certifique-se de que ele está no mesmo diretório que este programa."
-        return erro
+    if not os.path.exists("/usr/bin/curl"):
+        return ("O 'curl' não foi encontrado no sistema.\n"
+                "Instale-o com o seguinte comando no terminal:\n"
+                "sudo apt install -y curl")
+
+    missing = []
+    for catalog_path in CATEGORIES.values():
+        if not os.path.exists(catalog_path):
+            missing.append(os.path.basename(catalog_path))
+
+    if missing:
+        return ("Os seguintes catálogos não foram encontrados na pasta 'data':\n"
+                + ", ".join(missing))
+
+    return None

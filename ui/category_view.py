@@ -1,101 +1,83 @@
-# importações do python
-import tkinter as tk
+"""
+Janela de uma categoria: lista os aplicativos com caixas de seleção
+e um botão para instalar os que foram marcados.
+"""
 import math
-import subprocess
+import tkinter as tk
 from tkinter import messagebox
+
 from services.catalog_loader import load_catalog
+from services.installer import install_apps
 
-# Constantes
-PKEXEC = "/usr/bin/pkexec"
-APT = "/usr/bin/apt"
+APPS_PER_COLUMN = 10
 
-# Função de calculo de colunas e largura da janela
-def calculate_columns(num_apps):
+
+def create_category_view(parent, catalog_path):
     """
-    Calcula o número de colunas necessárias para exibir os checkbuttons
+    Abre a janela com os aplicativos do catálogo informado.
     """
-    col_res = num_apps / 10
-    
-    return int(math.ceil(col_res))
+    apps = load_catalog(catalog_path)
+    columns = math.ceil(len(apps) / APPS_PER_COLUMN)
 
-def calculate_root_width(num_apps):
-    """
-    Calcula a largura da janela principal com base no número de colunas
-    """
-    columns = calculate_columns(num_apps)
-    width = (columns * 150) + 50  # 150 pixels por coluna + margem
-    
-    return width
+    # Toplevel cria uma janela extra, que pertence à janela do menu (parent)
+    window = tk.Toplevel(parent)
+    window.title("TuxBuilder")
 
-# Função de instalação
-def install(vars_apps, APPS):
-    """
-    Função do botão de instalação dos aplicativos
-    """
-    selected_apps = [nome for nome, var in vars_apps.items() if var.get()]
+    title = tk.Label(window, text="Selecione os aplicativos:", font=("Arial", 11, "bold"))
+    title.grid(row=0, column=0, columnspan=columns, pady=10)
 
-    if not selected_apps:
-        messagebox.showwarning("Aviso", "Nenhum aplicativo selecionado.")
-        return
-    comandos = [PKEXEC, APT, "install", "-y"] + [APPS[nome] for nome in selected_apps]
-    try:
-        subprocess.run(comandos, check=True)
-        messagebox.showinfo("Sucesso", "Aplicativos instalados com sucesso!\n"
-                            "Reinicie o sistema se necessário.\n"
-                            "Confira o terminal para mais detalhes.")
-    except subprocess.CalledProcessError as e:
-        messagebox.showerror("Erro", f"Falha na instalação: {e}")
-    
+    # Guarda, para cada app, se a caixa dele está marcada: {"VLC": BooleanVar}
+    checkboxes = {}
 
-# Interface
-def create_category_view(catalog):
-    """
-    Função para criar a janela de seleção de aplicativos
-    """
-    
-    # Função para importar o catálogo de aplicativos
-    APPS = load_catalog(catalog)
-    print(APPS)
-    # Criação da janela principal
-    root = tk.Tk()
-    root.title("TuxBuilder")
-    root.geometry(f"{calculate_root_width(len(APPS))}x600")
+    for index, name in enumerate(apps):
+        # Preenche de cima para baixo: 10 apps na coluna 0, os próximos 10 na coluna 1...
+        row = index % APPS_PER_COLUMN + 1  # +1 porque a linha 0 é o título
+        column = index // APPS_PER_COLUMN
 
-    ## Configuração do grid
-    # configuração row
-    root.rowconfigure(0, weight=2)
-    for i in range(1, 10):
-        root.rowconfigure(i, weight=2)
-    # configuração col
-    for i in range(calculate_columns(len(APPS))):
-        root.columnconfigure(i, weight=2)
+        checked = tk.BooleanVar(master=window)
+        checkbox = tk.Checkbutton(window, text=name, variable=checked)
+        checkbox.grid(row=row, column=column, sticky="w", padx=20)
 
-    tk.Label(root, text="Selecione os aplicativos:", font=("Arial", 11, "bold")).grid(row=0, columnspan=2, pady=10)
+        checkboxes[name] = checked
 
-    vars_apps = {}
-
-    # Criação dos checkbuttons
-    index_col = 0
-    index_row = 1
-    for app in APPS:
-        if index_row > 10:
-            index_col += 1
-            index_row = 1
-        var = tk.BooleanVar()
-        vars_apps[app] = var
-        chk = tk.Checkbutton(root, text=app, variable=var)
-        chk.grid(row=index_row, column=index_col, sticky="w", padx=20)
-        index_row += 1
-
-    # Botão de instalação
-    button = tk.Button(
-        root,
+    install_button = tk.Button(
+        window,
         text="Instalar",
-        command=lambda: install(vars_apps, APPS),
         bg="#4CAF50",
         fg="white",
-        width=15
+        width=15,
+        command=lambda: on_install_click(window, apps, checkboxes),
     )
-    button.grid(columnspan=2, pady=30)
+    install_button.grid(row=APPS_PER_COLUMN + 1, column=0, columnspan=columns, pady=30)
 
-    root.mainloop()
+
+def on_install_click(window, apps, checkboxes):
+    """
+    Chamada quando o botão "Instalar" é clicado.
+    """
+    # Pega só os apps cuja caixa está marcada
+    selected_apps = {}
+    for name, checked in checkboxes.items():
+        if checked.get():
+            selected_apps[name] = apps[name]
+
+    if not selected_apps:
+        messagebox.showwarning("Aviso", "Nenhum aplicativo selecionado.", parent=window)
+        return
+
+    errors = install_apps(selected_apps)
+
+    if errors:
+        messagebox.showerror(
+            "Erro",
+            "Falha na instalação:\n\n" + "\n".join(errors) + "\n\nConfira o terminal para mais detalhes.",
+            parent=window,
+        )
+    else:
+        messagebox.showinfo(
+            "Sucesso",
+            "Aplicativos instalados com sucesso!\n"
+            "Reinicie o sistema se necessário.\n"
+            "Confira o terminal para mais detalhes.",
+            parent=window,
+        )

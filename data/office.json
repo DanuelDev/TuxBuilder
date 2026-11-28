@@ -1,4 +1,38 @@
-
 {
-    "LibreOffice": "libreoffice"
+    "LibreOffice": {
+        "method": "apt",
+        "package": "libreoffice"
+    },
+    "Evince": {
+        "method": "apt",
+        "package": "evince"
+    },
+    "Okular": {
+        "method": "apt",
+        "package": "okular"
+    },
+    "Calibre": {
+        "method": "apt",
+        "package": "calibre"
+    },
+    "Xournal++": {
+        "method": "apt",
+        "package": "xournalpp"
+    },
+    "Simple Scan": {
+        "method": "apt",
+        "package": "simple-scan"
+    },
+    "Scribus": {
+        "method": "apt",
+        "package": "scribus"
+    },
+    "KeePassXC": {
+        "method": "apt",
+        "package": "keepassxc"
+    },
+    "GnuCash": {
+        "method": "apt",
+        "package": "gnucash"
+    }
 }

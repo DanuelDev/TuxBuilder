@@ -1,7 +1,70 @@
-
 {
-    "Audacity": "audacity",
-    "GIMP": "gimp",
-    "OBS Studio": "obs-studio",
-    "VLC": "vlc"
+    "Audacity": {
+        "method": "apt",
+        "package": "audacity"
+    },
+    "GIMP": {
+        "method": "apt",
+        "package": "gimp"
+    },
+    "OBS Studio": {
+        "method": "apt",
+        "package": "obs-studio"
+    },
+    "VLC": {
+        "method": "apt",
+        "package": "vlc"
+    },
+    "Inkscape": {
+        "method": "apt",
+        "package": "inkscape"
+    },
+    "Krita": {
+        "method": "apt",
+        "package": "krita"
+    },
+    "Blender": {
+        "method": "apt",
+        "package": "blender"
+    },
+    "Kdenlive": {
+        "method": "apt",
+        "package": "kdenlive"
+    },
+    "Shotcut": {
+        "method": "apt",
+        "package": "shotcut"
+    },
+    "HandBrake": {
+        "method": "apt",
+        "package": "handbrake"
+    },
+    "MPV": {
+        "method": "apt",
+        "package": "mpv"
+    },
+    "Rhythmbox": {
+        "method": "apt",
+        "package": "rhythmbox"
+    },
+    "Darktable": {
+        "method": "apt",
+        "package": "darktable"
+    },
+    "Shotwell": {
+        "method": "apt",
+        "package": "shotwell"
+    },
+    "FFmpeg": {
+        "method": "apt",
+        "package": "ffmpeg"
+    },
+    "LMMS": {
+        "method": "apt",
+        "package": "lmms"
+    },
+    "KolourPaint": {
+        "method": "apt",
+        "package": "kolourpaint"
+    }
 }

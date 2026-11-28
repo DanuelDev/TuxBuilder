@@ -1,6 +1,74 @@
-
 {
-    "Git": "git",
-    "MySQL": "mysql-server",
-    "Visual Studio Code": "code"
+    "Git": {
+        "method": "apt",
+        "package": "git"
+    },
+    "MySQL": {
+        "method": "apt",
+        "package": "mysql-server"
+    },
+    "Visual Studio Code": {
+        "method": "deb",
+        "url": "https://update.code.visualstudio.com/latest/linux-deb-x64/stable"
+    },
+    "Python pip": {
+        "method": "apt",
+        "package": "python3-pip"
+    },
+    "Node.js": {
+        "method": "apt",
+        "package": "nodejs"
+    },
+    "npm": {
+        "method": "apt",
+        "package": "npm"
+    },
+    "Docker": {
+        "method": "apt",
+        "package": "docker.io"
+    },
+    "PostgreSQL": {
+        "method": "apt",
+        "package": "postgresql"
+    },
+    "SQLite": {
+        "method": "apt",
+        "package": "sqlite3"
+    },
+    "Build Essential": {
+        "method": "apt",
+        "package": "build-essential"
+    },
+    "Vim": {
+        "method": "apt",
+        "package": "vim"
+    },
+    "Neovim": {
+        "method": "apt",
+        "package": "neovim"
+    },
+    "Geany": {
+        "method": "apt",
+        "package": "geany"
+    },
+    "Meld": {
+        "method": "apt",
+        "package": "meld"
+    },
+    "Java (OpenJDK)": {
+        "method": "apt",
+        "package": "default-jdk"
+    },
+    "Go": {
+        "method": "apt",
+        "package": "golang-go"
+    },
+    "Rust": {
+        "method": "apt",
+        "package": "rustc"
+    },
+    "Cargo": {
+        "method": "apt",
+        "package": "cargo"
+    }
 }

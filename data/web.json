@@ -1,9 +1,46 @@
-
 {
-    "Discord": "discord",
-    "Firefox": "firefox",
-    "Google Chrome": "google-chrome-stable",
-    "Htop": "htop",
-    "Steam": "steam",
-    "Timeshift": "timeshift"
+    "Discord": {
+        "method": "deb",
+        "url": "https://discord.com/api/download?platform=linux&format=deb"
+    },
+    "Firefox": {
+        "method": "apt",
+        "package": "firefox"
+    },
+    "Google Chrome": {
+        "method": "deb",
+        "url": "https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb"
+    },
+    "Steam": {
+        "method": "apt",
+        "package": "steam"
+    },
+    "Brave": {
+        "method": "script",
+        "url": "https://dl.brave.com/install.sh"
+    },
+    "Thunderbird": {
+        "method": "apt",
+        "package": "thunderbird"
+    },
+    "Transmission": {
+        "method": "apt",
+        "package": "transmission-gtk"
+    },
+    "qBittorrent": {
+        "method": "apt",
+        "package": "qbittorrent"
+    },
+    "FileZilla": {
+        "method": "apt",
+        "package": "filezilla"
+    },
+    "Remmina": {
+        "method": "apt",
+        "package": "remmina"
+    },
+    "HexChat": {
+        "method": "apt",
+        "package": "hexchat"
+    }
 }

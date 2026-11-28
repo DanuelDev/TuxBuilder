@@ -1,0 +1,62 @@
+{
+    "Htop": {
+        "method": "apt",
+        "package": "htop"
+    },
+    "Timeshift": {
+        "method": "apt",
+        "package": "timeshift"
+    },
+    "Btop": {
+        "method": "apt",
+        "package": "btop"
+    },
+    "GParted": {
+        "method": "apt",
+        "package": "gparted"
+    },
+    "GNOME Discos": {
+        "method": "apt",
+        "package": "gnome-disk-utility"
+    },
+    "Analisador de Disco (Baobab)": {
+        "method": "apt",
+        "package": "baobab"
+    },
+    "Synaptic": {
+        "method": "apt",
+        "package": "synaptic"
+    },
+    "Flatpak": {
+        "method": "apt",
+        "package": "flatpak"
+    },
+    "BleachBit": {
+        "method": "apt",
+        "package": "bleachbit"
+    },
+    "Stacer": {
+        "method": "apt",
+        "package": "stacer"
+    },
+    "GNOME Tweaks": {
+        "method": "apt",
+        "package": "gnome-tweaks"
+    },
+    "Gufw (Firewall)": {
+        "method": "apt",
+        "package": "gufw"
+    },
+    "OpenSSH Server": {
+        "method": "apt",
+        "package": "openssh-server"
+    },
+    "Neofetch": {
+        "method": "apt",
+        "package": "neofetch"
+    },
+    "Wine": {
+        "method": "apt",
+        "package": "wine"
+    }
+}
