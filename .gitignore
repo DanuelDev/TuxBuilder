@@ -1,0 +1,11 @@
+# Arquivos compilados do Python (gerados automaticamente ao rodar o programa)
+__pycache__/
+*.py[cod]
+
+# Ambientes virtuais
+.venv/
+venv/
+
+# Configurações locais de editor
+.vscode/
+.idea/
