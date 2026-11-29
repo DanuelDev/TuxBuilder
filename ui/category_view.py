@@ -9,6 +9,7 @@ from tkinter import messagebox
 from services.catalog_loader import load_catalog
 from services.installer import install_apps
 
+# Quantidade de aplicativos por coluna
 APPS_PER_COLUMN = 10
 
 

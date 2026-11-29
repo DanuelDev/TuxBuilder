@@ -59,9 +59,12 @@ TuxBuilder/
 │   └── installer.py         # Download e instalação dos aplicativos
 ├── system/
 │   └── dependencies.py      # Verifica se o sistema tem o que o programa precisa
-└── ui/
-    ├── menu.py              # Janela principal com os botões de categoria
-    └── category_view.py     # Janela com a lista de aplicativos de uma categoria
+├── ui/
+│   ├── menu.py              # Janela principal com os botões de categoria
+│   └── category_view.py     # Janela com a lista de aplicativos de uma categoria
+└── assets/
+    ├── icon.png             # Ícone do TuxBuilder em png
+    └── icon.svg             # Ícone do TuxBuilder em svg
 ```
 
 ## ➕ Como adicionar um aplicativo
