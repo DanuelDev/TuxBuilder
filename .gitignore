@@ -2,6 +2,10 @@
 __pycache__/
 *.py[cod]
 
+# Pacotes .deb e o script que os gera (o .deb é publicado nas Releases do GitHub)
+build/
+build_deb.sh
+
 # Ambientes virtuais
 .venv/
 venv/

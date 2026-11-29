@@ -8,6 +8,7 @@ from tkinter import messagebox
 
 from services.catalog_loader import load_catalog
 from services.installer import install_apps
+from services.logger import open_log
 
 # Quantidade de aplicativos por coluna
 APPS_PER_COLUMN = 10
@@ -68,17 +69,23 @@ def on_install_click(window, apps, checkboxes):
 
     errors = install_apps(selected_apps)
 
+    # Mostra o resultado e pergunta se o usuário quer ver o log (Sim/Não)
     if errors:
-        messagebox.showerror(
+        wants_log = messagebox.askyesno(
             "Erro",
-            "Falha na instalação:\n\n" + "\n".join(errors) + "\n\nConfira o terminal para mais detalhes.",
+            "Falha na instalação:\n\n" + "\n".join(errors) + "\n\nDeseja abrir o log para ver os detalhes?",
+            icon="error",
             parent=window,
         )
     else:
-        messagebox.showinfo(
+        wants_log = messagebox.askyesno(
             "Sucesso",
             "Aplicativos instalados com sucesso!\n"
-            "Reinicie o sistema se necessário.\n"
-            "Confira o terminal para mais detalhes.",
+            "Reinicie o sistema se necessário.\n\n"
+            "Deseja abrir o log da instalação?",
+            icon="info",
             parent=window,
         )
+
+    if wants_log:
+        open_log()

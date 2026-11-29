@@ -36,6 +36,26 @@ Escolha os aplicativos que quer em uma janela, clique em **Instalar** e o TuxBui
 
 ## 🚀 Como usar
 
+### Pelo pacote .deb (recomendado)
+
+Baixe o arquivo `.deb` da versão mais recente na página de [Releases](https://github.com/DanuelDev/TuxBuilder/releases) e instale:
+
+```bash
+sudo apt install ./tuxbuilder_1.0.0_all.deb
+```
+
+Também dá para instalar com dois cliques no arquivo. O apt instala sozinho o que estiver faltando (Python, Tkinter, `curl` e `pkexec`). Depois, abra o **TuxBuilder** pelo menu de aplicativos ou rode `tuxbuilder` no terminal.
+
+> Se instalar com `sudo dpkg -i`, as dependências não são instaladas automaticamente. Nesse caso, rode `sudo apt install -f` em seguida.
+
+Para desinstalar: `sudo apt remove tuxbuilder`
+
+### Log da instalação
+
+Tudo que acontece durante a instalação (downloads, saída do apt e dos scripts) é gravado em `~/.local/state/tuxbuilder/tuxbuilder.log`. Ao terminar, o TuxBuilder pergunta se você quer abrir o log. O arquivo guarda só a última instalação.
+
+### Pelo código-fonte
+
 ```bash
 # Clone o repositório
 git clone https://github.com/DanuelDev/TuxBuilder.git
@@ -56,7 +76,8 @@ TuxBuilder/
 ├── data/                    # Catálogos de aplicativos (um JSON por categoria)
 ├── services/
 │   ├── catalog_loader.py    # Lista de categorias e leitura dos catálogos
-│   └── installer.py         # Download e instalação dos aplicativos
+│   ├── installer.py         # Download e instalação dos aplicativos
+│   └── logger.py            # Log das instalações
 ├── system/
 │   └── dependencies.py      # Verifica se o sistema tem o que o programa precisa
 ├── ui/
