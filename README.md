@@ -41,7 +41,7 @@ Escolha os aplicativos que quer em uma janela, clique em **Instalar** e o TuxBui
 Baixe o arquivo `.deb` da versão mais recente na página de [Releases](https://github.com/DanuelDev/TuxBuilder/releases) e instale:
 
 ```bash
-sudo apt install ./tuxbuilder_1.0.0_all.deb
+sudo apt install ./tuxbuilder_1.0.0.deb
 ```
 
 Também dá para instalar com dois cliques no arquivo. O apt instala sozinho o que estiver faltando (Python, Tkinter, `curl` e `pkexec`). Depois, abra o **TuxBuilder** pelo menu de aplicativos ou rode `tuxbuilder` no terminal.
